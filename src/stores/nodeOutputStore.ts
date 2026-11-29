@@ -43,7 +43,7 @@ import {
   isVideoNode,
   resolveNode
 } from '@/utils/litegraphUtil'
-import { isInputPreviewOutput } from '@/utils/nodeOutputUtil'
+import { isInputPreviewOutput, mergeNodeOutput } from '@/utils/nodeOutputUtil'
 import {
   releaseSharedObjectUrl,
   retainSharedObjectUrl
@@ -295,16 +295,7 @@ export const useNodeOutputStore = defineStore('nodeOutput', () => {
     }
 
     if (options.merge && existingOutput) {
-      const mergedOutput = { ...existingOutput }
-      for (const [key, newValue] of Object.entries(outputs)) {
-        const existingValue = existingOutput[key]
-
-        if (Array.isArray(existingValue) && Array.isArray(newValue)) {
-          mergedOutput[key] = existingValue.concat(newValue)
-        } else {
-          mergedOutput[key] = newValue
-        }
-      }
+      const mergedOutput = mergeNodeOutput(existingOutput, outputs)
       nodeOutputs.value[nodeLocatorId] = mergedOutput
       useApp().nodeOutputs[nodeLocatorId] = clone(mergedOutput)
       return
