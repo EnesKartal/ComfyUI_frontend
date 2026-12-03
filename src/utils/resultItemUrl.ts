@@ -1,9 +1,13 @@
 import { assetContentUrl } from '@/platform/assets/utils/assetUrlUtil'
-import { isHdrImageFilename, isHdrImageUrl } from '@/utils/hdrFormatUtil'
+import { isHdrImageUrl } from '@/utils/hdrFormatUtil'
+import { isHdrImageFilename } from '@comfyorg/shared-frontend-utils/formatUtil'
 import { appendCloudResParam } from '@/platform/distribution/cloudPreviewUtil'
 import { api } from '@/scripts/api'
-import type { AugmentedResultItem } from '@/utils/resultItem'
-import { isImageResult, isVideoResult } from '@/utils/resultItem'
+import type { AugmentedResultItem } from '@comfyorg/api-client/results/resultItem'
+import {
+  isImageResult,
+  isVideoResult
+} from '@comfyorg/api-client/results/resultItem'
 
 function resultItemUrlParams(item: AugmentedResultItem): URLSearchParams {
   const params = new URLSearchParams()

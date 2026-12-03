@@ -11,7 +11,7 @@ import { useTelemetry } from '@comfyorg/telemetry'
 import { downloadFile } from '@/base/common/downloadUtil'
 import { resetImageFailureProbesForTest } from '@/platform/telemetry/imageFailureDiagnostics'
 import VideoPreview from '@/renderer/extensions/vueNodes/VideoPreview.vue'
-import type { AugmentedResultItem } from '@/utils/resultItem'
+import type { AugmentedResultItem } from '@comfyorg/api-client/results/resultItem'
 
 vi.mock(import('@/base/common/downloadUtil'), () => ({
   downloadFile: vi.fn()

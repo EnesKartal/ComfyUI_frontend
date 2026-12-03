@@ -7,7 +7,7 @@ import { describeImageLoadFailure } from '@/platform/telemetry/imageFailureDiagn
 import type { ImageLoadFailureMetadata } from '@comfyorg/telemetry/types'
 import { VIDEO_PREVIEW_WIDGET } from '@/core/graph/subgraph/preview/mediaPreviewName'
 import { useNodeOutputStore } from '@/stores/nodeOutputStore'
-import { parseNodeOutput } from '@/stores/resultItemParsing'
+import { parseNodeOutput } from '@comfyorg/api-client/results/resultItemParsing'
 import { fitDimensionsToNodeWidth } from '@/utils/imageUtil'
 import { getHdrPreviewUrl, resultItemPreviewUrl } from '@/utils/resultItemUrl'
 
