@@ -2562,9 +2562,12 @@ export const zCccStaffPermissions = z.object({
   display_name: z.string().max(200).optional(),
   updated_at: z.iso.datetime(),
   updated_by: z.string(),
-  version: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  })
+  version: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    })
 })
 
 export const zCccStagingMediaUse = z.object({
@@ -4953,9 +4956,9 @@ export const zProjectQuota = z.object({
 })
 
 /**
- * A person's role in one project. A Runner runs existing workflows. A Builder also creates and edits workflows. A Project admin also manages the project, its members and its deployments.
+ * A person's role in one project. A Viewer sees the project's workflows and runs nothing. An Editor also runs, creates and edits workflows. A Project admin also manages the project, its members and its deployments.
  */
-export const zProjectRole = z.enum(['runner', 'builder', 'project_admin'])
+export const zProjectRole = z.enum(['viewer', 'editor', 'project_admin'])
 
 /**
  * A private, invite-only space inside a workspace, or the workspace's default project.
@@ -6383,6 +6386,25 @@ export const zBillingPlansResponse = z.object({
   plans: z.array(zPlan),
   subscription_payment_recovery: zSubscriptionPaymentRecovery.optional(),
   team_credit_stops: zTeamCreditStops.optional()
+})
+
+/**
+ * The template catalog cache of local ComfyUI, for support.
+ */
+export const zTemplateCatalogStatus = z.object({
+  catalog_url: z.string(),
+  comfyui_version: z.string(),
+  lists: z.array(
+    z.object({
+      etag: z.string().nullable(),
+      fetched_at: z.number(),
+      last_error: z.string().nullable(),
+      locale: z.string(),
+      snapshot_id: z.string(),
+      source: z.enum(['catalog', 'cache']),
+      templates: z.int()
+    })
+  )
 })
 
 /**
@@ -8684,6 +8706,8 @@ export const zGetFeaturesResponse = z.object({
   sso_enabled: z.boolean().optional(),
   stripe_publishable_key: z.string().optional(),
   supports_preview_metadata: z.boolean().optional(),
+  template_catalog: z.boolean().optional(),
+  unified_platform_enabled: z.boolean().optional(),
   web_session_probe: z.boolean().optional()
 })
 
@@ -9303,6 +9327,16 @@ export const zGetTaskPath = z.object({
  * Success - Task details retrieved
  */
 export const zGetTaskResponse = zTaskResponse
+
+/**
+ * The cache after the check
+ */
+export const zRefreshTemplateCatalogResponse = zTemplateCatalogStatus
+
+/**
+ * The template catalog cache
+ */
+export const zGetTemplateCatalogStatusResponse = zTemplateCatalogStatus
 
 export const zUploadImageBody = z.object({
   image: z.string(),
@@ -10081,9 +10115,12 @@ export const zGetCccPublicCacheAuthorityResponse = z.object({
 })
 
 export const zGetCccRevisionItemPath = z.object({
-  rev: z.coerce.bigint().gte(BigInt(1)).max(BigInt('9223372036854775807'), {
-    error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
-  }),
+  rev: z.coerce
+    .bigint()
+    .gte(BigInt(1))
+    .max(BigInt('9223372036854775807'), {
+      error: 'Invalid value: Expected int64 to be <= 9223372036854775807'
+    }),
   uid: z.uuid()
 })
 
